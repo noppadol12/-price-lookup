@@ -42,20 +42,42 @@
 
   .container { padding: 14px 14px; max-width: 1400px; margin: 0 auto; }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     header { padding: 12px 14px; gap: 10px; }
-    .header-icon { font-size: 24px; }
-    header h1 { font-size: 17px; }
+    .header-icon { font-size: 22px; }
+    header h1 { font-size: 16px; }
     header .sub { font-size: 11px; }
     .search-bar { padding: 8px 10px; gap: 6px; }
-    .search-bar input { font-size: 14px; padding: 8px 12px; min-width: 120px; }
-    .search-bar select { font-size: 12px; padding: 8px 8px; }
-    .container { padding: 10px 10px; }
-    .subsection { padding: 12px 10px; overflow-x: auto; }
-    table { font-size: 12px; min-width: 480px; }
-    th, td { padding: 6px 8px; }
-    .section-header h2 { font-size: 13px; }
-    .section-header { padding: 12px 12px; }
+    .search-bar input { font-size: 14px; padding: 8px 10px; min-width: 0; }
+    .search-bar select { font-size: 12px; padding: 8px 6px; width: 100%; }
+    .container { padding: 8px 8px; }
+    .section { border-radius: 8px; margin-bottom: 12px; }
+    .section-header { padding: 11px 12px; }
+    .section-header h2 { font-size: 12px; line-height: 1.4; }
+    .subsection { padding: 10px 0; border-bottom: 1px solid #f7fafc; }
+    .subsection h3 { font-size: 12px; padding: 0 10px; margin-bottom: 6px; }
+
+    /* ตาราง scroll แนวนอน */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; }
+    table { font-size: 11px; border-collapse: collapse; width: max-content; min-width: 100%; }
+    th, td { padding: 6px 9px; white-space: nowrap; }
+
+    /* คอลัมน์แรก (ขนาด) ติดซ้ายเสมอ */
+    th:first-child, td:first-child {
+      position: sticky; left: 0; z-index: 2;
+    }
+    th:first-child { background: #f7fafc; }
+    td:first-child { background: white; box-shadow: 2px 0 4px rgba(0,0,0,0.07); }
+    tr:hover td:first-child { background: #ebf8ff; }
+    tr.highlight td:first-child { background: #fef3c7 !important; }
+
+    /* hint ว่ายังมีข้อมูลด้านขวา */
+    .tbl-wrap::after {
+      content: ''; pointer-events: none;
+      position: absolute; top: 0; right: 0;
+      width: 32px; height: 100%;
+      background: linear-gradient(to right, transparent, rgba(240,244,248,0.85));
+    }
   }
 
   .section {
@@ -1345,6 +1367,15 @@ function filterAll() {
     ? `แสดง ${totalVisible} หมวดสินค้า`
     : '';
 }
+
+// ครอบทุกตารางด้วย tbl-wrap เพื่อให้ scroll แนวนอนบนมือถือ
+document.querySelectorAll('.subsection table').forEach(function(t) {
+  if (t.parentElement.classList.contains('tbl-wrap')) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'tbl-wrap';
+  t.parentNode.insertBefore(wrap, t);
+  wrap.appendChild(t);
+});
 </script>
 </body>
 </html>
