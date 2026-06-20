@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ราคาต้นทุน Tozen 2025</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f4f8; color: #1a202c; }
+
+  header {
+    background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+    color: white; padding: 20px 30px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  header h1 { font-size: 22px; font-weight: 700; }
+  header span { font-size: 13px; opacity: 0.8; }
+
+  .search-bar {
+    background: white; padding: 16px 30px;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .search-bar input {
+    flex: 1; min-width: 220px;
+    padding: 10px 16px; border: 2px solid #bee3f8; border-radius: 8px;
+    font-size: 15px; outline: none; transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: #2b6cb0; }
+  .search-bar select {
+    padding: 10px 14px; border: 2px solid #bee3f8; border-radius: 8px;
+    font-size: 14px; outline: none; background: white; cursor: pointer;
+  }
+  .result-count {
+    font-size: 13px; color: #718096; white-space: nowrap;
+  }
+
+  .container { padding: 20px 30px; max-width: 1400px; margin: 0 auto; }
+
+  .section {
+    background: white; border-radius: 12px; margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08); overflow: hidden;
+  }
+  .section-header {
+    background: #ebf8ff; padding: 14px 20px;
+    border-left: 4px solid #2b6cb0;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; user-select: none;
+  }
+  .section-header h2 { font-size: 15px; font-weight: 700; color: #1a365d; }
+  .section-header .badge {
+    background: #2b6cb0; color: white;
+    font-size: 11px; padding: 2px 8px; border-radius: 20px;
+  }
+  .section-header .toggle { font-size: 18px; color: #718096; }
+
+  .section-body { padding: 0; }
+  .subsection { padding: 16px 20px; border-bottom: 1px solid #f7fafc; }
+  .subsection:last-child { border-bottom: none; }
+  .subsection h3 { font-size: 13px; color: #4a5568; margin-bottom: 10px; font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #f7fafc; text-align: left;
+    padding: 8px 12px; color: #718096; font-weight: 600;
+    border-bottom: 1px solid #e2e8f0; white-space: nowrap;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid #f0f4f8; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #ebf8ff; }
+  td.price { text-align: right; font-weight: 700; color: #2b6cb0; }
+  td.model { font-family: monospace; font-size: 12px; }
+
+  .highlight { background: #fef3c7 !important; }
+
+  .hidden { display: none; }
+  .no-result {
+    text-align: center; padding: 40px; color: #a0aec0; font-size: 14px;
+  }
+
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 7px;
+    border-radius: 4px; margin-left: 6px; font-weight: 600;
+  }
+  .tag-lever { background: #c6f6d5; color: #276749; }
+  .tag-gear { background: #fed7d7; color: #822727; }
+  .tag-flange { background: #e9d8fd; color: #553c9a; }
+  .tag-screw { background: #feebc8; color: #7b341e; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🔧 ราคาต้นทุน TOZEN</h1>
+    <span>Supplier Price List 2025 | C.K. Air Conditioning</span>
+  </div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="🔍  ค้นหา รุ่น / ขนาด / ประเภทสินค้า..." oninput="filterAll()">
+  <select id="catFilter" onchange="filterAll()">
+    <option value="">ทุกหมวดสินค้า</option>
+    <optgroup label="— TOZEN —">
+      <option value="butterfly">Butterfly Valve (Tozen)</option>
+      <option value="valve">Brass/Bronze Valve (Tozen)</option>
+      <option value="spring">Spring Isolator</option>
+      <option value="rubber">Rubber Isolator</option>
+      <option value="flexible">Flexible Joint / Hose</option>
+    </optgroup>
+    <optgroup label="— WEKSLER —">
+      <option value="weksler">WEKSLER (Gauge / Thermometer)</option>
+    </optgroup>
+    <optgroup label="— KITZ / KC Mahanakorn —">
+      <option value="kitz">KITZ Valve (Brass/Bronze/CI/DI/BFV)</option>
+      <option value="yoshitake">YOSHITAKE (PRV / Safety / Strainer)</option>
+      <option value="yamamoto">Yamamoto Keiki (Gauge / Thermometer)</option>
+    </optgroup>
+  </select>
+  <span class="result-count" id="resultCount"></span>
+</div>
+
+<div class="container" id="mainContainer">
+
+  <!-- ========== BUTTERFLY LUGGED ========== -->
+  <div class="section" data-cat="butterfly" id="sec-bfv-l">
+    <div class="section-header" onclick="toggleSection('sec-bfv-l')">
+      <h2>BFV-LA — Butterfly Valve, Lugged Type (ANSI150)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">12 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Body: Ductile iron (FC25) &nbsp;|&nbsp; Disc: SUS304 &nbsp;|&nbsp; Shaft: 416SS &nbsp;|&nbsp; Seat: EPDM &nbsp;|&nbsp; WP: 16 Bar
+      </div>
+      <div class="subsection">
+        <h3>Lever Operator <span class="tag tag-lever">Lever</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">1,540</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">1,760</td></tr>
+          <tr><td>80mm (3")</td><td class="price">1,920</td></tr>
+          <tr><td>100mm (4")</td><td class="price">2,630</td></tr>
+          <tr><td>125mm (5")</td><td class="price">3,390</td></tr>
+          <tr><td>150mm (6")</td><td class="price">4,160</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <h3>Gear Operator <span class="tag tag-gear">Gear</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">2,590</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">2,790</td></tr>
+          <tr><td>80mm (3")</td><td class="price">3,080</td></tr>
+          <tr><td>100mm (4")</td><td class="price">3,900</td></tr>
+          <tr><td>125mm (5")</td><td class="price">4,870</td></tr>
+          <tr><td>150mm (6")</td><td class="price">5,690</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUTTERFLY WAFER FCD45 ========== -->
+  <div class="section" data-cat="butterfly" id="sec-bfv-w1">
+    <div class="section-header" onclick="toggleSection('sec-bfv-w1')">
+      <h2>BFV-W — Butterfly Valve, Wafer Type (Disc: FCD45 Nickel Plated)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">13 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Body: Cast iron (FC25) &nbsp;|&nbsp; Disc: Nickel plated ductile iron (FCD45) &nbsp;|&nbsp; Shaft: 416SS &nbsp;|&nbsp; Seat: EPDM &nbsp;|&nbsp; Flange: JIS10K / ANSI#150 / PN16
+      </div>
+      <div class="subsection">
+        <h3>Lever Operator <span class="tag tag-lever">Lever</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">1,090</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">1,150</td></tr>
+          <tr><td>80mm (3")</td><td class="price">1,290</td></tr>
+          <tr><td>100mm (4")</td><td class="price">1,630</td></tr>
+          <tr><td>125mm (5")</td><td class="price">2,140</td></tr>
+          <tr><td>150mm (6")</td><td class="price">2,430</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <h3>Gear Operator <span class="tag tag-gear">Gear</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">1,920</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">2,100</td></tr>
+          <tr><td>80mm (3")</td><td class="price">2,200</td></tr>
+          <tr><td>100mm (4")</td><td class="price">2,680</td></tr>
+          <tr><td>125mm (5")</td><td class="price">3,290</td></tr>
+          <tr><td>150mm (6")</td><td class="price">3,480</td></tr>
+          <tr><td>200mm (8")</td><td class="price">5,340</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BUTTERFLY WAFER SUS304 ========== -->
+  <div class="section" data-cat="butterfly" id="sec-bfv-w2">
+    <div class="section-header" onclick="toggleSection('sec-bfv-w2')">
+      <h2>BFV-W — Butterfly Valve, Wafer Type (Disc: SUS304 Stainless)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">13 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Body: Cast iron (FC25) &nbsp;|&nbsp; Disc: SUS304 (Stainless) &nbsp;|&nbsp; Shaft: 416SS &nbsp;|&nbsp; Seat: EPDM &nbsp;|&nbsp; Flange: JIS10K / ANSI#150 / PN16
+      </div>
+      <div class="subsection">
+        <h3>Lever Operator <span class="tag tag-lever">Lever</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">1,210</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">1,350</td></tr>
+          <tr><td>80mm (3")</td><td class="price">1,480</td></tr>
+          <tr><td>100mm (4")</td><td class="price">2,020</td></tr>
+          <tr><td>125mm (5")</td><td class="price">2,620</td></tr>
+          <tr><td>150mm (6")</td><td class="price">2,920</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <h3>Gear Operator <span class="tag tag-gear">Gear</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>50mm (2")</td><td class="price">2,120</td></tr>
+          <tr><td>65mm (2-1/2")</td><td class="price">2,300</td></tr>
+          <tr><td>80mm (3")</td><td class="price">2,530</td></tr>
+          <tr><td>100mm (4")</td><td class="price">3,200</td></tr>
+          <tr><td>125mm (5")</td><td class="price">3,950</td></tr>
+          <tr><td>150mm (6")</td><td class="price">4,450</td></tr>
+          <tr><td>200mm (8")</td><td class="price">7,290</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== BRASS/BRONZE VALVE ========== -->
+  <div class="section" data-cat="valve" id="sec-brass">
+    <div class="section-header" onclick="toggleSection('sec-brass')">
+      <h2>Brass &amp; Bronze Valve</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">30 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>Class 125 Brass Gate Valve — Model D-BGV (Non-Rising, 200 psi WOG)</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>1/2"</td><td class="price">160</td></tr>
+          <tr><td>3/4"</td><td class="price">235</td></tr>
+          <tr><td>1"</td><td class="price">330</td></tr>
+          <tr><td>1-1/4"</td><td class="price">560</td></tr>
+          <tr><td>1-1/2"</td><td class="price">730</td></tr>
+          <tr><td>2"</td><td class="price">1,090</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Class 150 Bronze Gate Valve — Model GGV (Non-Rising, 300 psi WOG)</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>1/2"</td><td class="price">235</td></tr>
+          <tr><td>3/4"</td><td class="price">340</td></tr>
+          <tr><td>1"</td><td class="price">550</td></tr>
+          <tr><td>1-1/4"</td><td class="price">790</td></tr>
+          <tr><td>1-1/2"</td><td class="price">970</td></tr>
+          <tr><td>2"</td><td class="price">1,460</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Class 150 Bronze Gate Valve — Model R-GGV (Rising, 300 psi WOG)</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>1/2"</td><td class="price">315</td></tr>
+          <tr><td>3/4"</td><td class="price">470</td></tr>
+          <tr><td>1"</td><td class="price">680</td></tr>
+          <tr><td>1-1/4"</td><td class="price">990</td></tr>
+          <tr><td>1-1/2"</td><td class="price">1,360</td></tr>
+          <tr><td>2"</td><td class="price">1,940</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Type 600 Bronze Ball Valve — Model GBV (Full Port, 600 psi WOG)</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>1/2"</td><td class="price">230</td></tr>
+          <tr><td>3/4"</td><td class="price">370</td></tr>
+          <tr><td>1"</td><td class="price">540</td></tr>
+          <tr><td>1-1/4"</td><td class="price">570</td></tr>
+          <tr><td>1-1/2"</td><td class="price">1,540</td></tr>
+          <tr><td>2"</td><td class="price">2,480</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Class 150 Bronze Y-Pattern Strainer — Model GYS-L (SUS304 Screen)</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>1/2"</td><td class="price">210</td></tr>
+          <tr><td>3/4"</td><td class="price">240</td></tr>
+          <tr><td>1"</td><td class="price">450</td></tr>
+          <tr><td>1-1/4"</td><td class="price">630</td></tr>
+          <tr><td>1-1/2"</td><td class="price">1,080</td></tr>
+          <tr><td>2"</td><td class="price">1,850</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SPRING ISOLATORS ========== -->
+  <div class="section" data-cat="spring" id="sec-spring">
+    <div class="section-header" onclick="toggleSection('sec-spring')">
+      <h2>Spring Vibration Isolator (PTH-S / PTM-A)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">32 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>PTH-S — Spring Vibration Isolating Hanger (25mm Deflection)</h3>
+        <table>
+          <tr><th>รุ่น</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">PTH-S-10</td><td class="price">330</td></tr>
+          <tr><td class="model">PTH-S-15</td><td class="price">340</td></tr>
+          <tr><td class="model">PTH-S-25</td><td class="price">350</td></tr>
+          <tr><td class="model">PTH-S-35</td><td class="price">365</td></tr>
+          <tr><td class="model">PTH-S-50</td><td class="price">395</td></tr>
+          <tr><td class="model">PTH-S-80</td><td class="price">410</td></tr>
+          <tr><td class="model">PTH-S-120</td><td class="price">435</td></tr>
+          <tr><td class="model">PTH-S-175</td><td class="price">445</td></tr>
+          <tr><td class="model">PTH-S-225</td><td class="price">500</td></tr>
+          <tr><td class="model">PTH-S-300</td><td class="price">875</td></tr>
+          <tr><td class="model">PTH-S-450</td><td class="price">900</td></tr>
+          <tr><td class="model">PTH-S-600</td><td class="price">1,160</td></tr>
+          <tr><td class="model">PTH-S-825</td><td class="price">1,170</td></tr>
+          <tr><td class="model">PTH-S-1100</td><td class="price">1,270</td></tr>
+          <tr><td class="model">PTH-S-1202</td><td class="price">4,840</td></tr>
+          <tr><td class="model">PTH-S-1652</td><td class="price">5,420</td></tr>
+          <tr><td class="model">PTH-S-2202</td><td class="price">5,500</td></tr>
+          <tr><td class="model">PTH-S-2802</td><td class="price">6,170</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>PTM-A — Floor Mounting Single Spring Isolator (25mm Deflection)</h3>
+        <table>
+          <tr><th>รุ่น</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">PTM-A-25</td><td class="price">385</td></tr>
+          <tr><td class="model">PTM-A-35</td><td class="price">410</td></tr>
+          <tr><td class="model">PTM-A-50</td><td class="price">415</td></tr>
+          <tr><td class="model">PTM-A-80</td><td class="price">430</td></tr>
+          <tr><td class="model">PTM-A-120</td><td class="price">450</td></tr>
+          <tr><td class="model">PTM-A-175</td><td class="price">475</td></tr>
+          <tr><td class="model">PTM-A-225</td><td class="price">495</td></tr>
+          <tr><td class="model">PTM-A-200</td><td class="price">710</td></tr>
+          <tr><td class="model">PTM-A-300</td><td class="price">770</td></tr>
+          <tr><td class="model">PTM-A-450</td><td class="price">820</td></tr>
+          <tr><td class="model">PTM-A-600</td><td class="price">870</td></tr>
+          <tr><td class="model">PTM-A-825</td><td class="price">1,050</td></tr>
+          <tr><td class="model">PTM-A-1100</td><td class="price">1,090</td></tr>
+          <tr><td class="model">PTM-A-1400</td><td class="price">1,225</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== RUBBER ISOLATORS ========== -->
+  <div class="section" data-cat="rubber" id="sec-rubber">
+    <div class="section-header" onclick="toggleSection('sec-rubber')">
+      <h2>Rubber Vibration Isolator (PTM-GP / PTM-G / PT-MAT / PTH-G)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">31 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection">
+        <h3>PTM-GP — Floor Mounted Rubber Vibration Isolator</h3>
+        <table>
+          <tr><th>รุ่น</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">PTM-GP-30</td><td class="price">350</td></tr>
+          <tr><td class="model">PTM-GP-50</td><td class="price">350</td></tr>
+          <tr><td class="model">PTM-GP-75</td><td class="price">350</td></tr>
+          <tr><td class="model">PTM-GP-100</td><td class="price">525</td></tr>
+          <tr><td class="model">PTM-GP-150</td><td class="price">525</td></tr>
+          <tr><td class="model">PTM-GP-200</td><td class="price">735</td></tr>
+          <tr><td class="model">PTM-GP-250</td><td class="price">735</td></tr>
+          <tr><td class="model">PTM-GP-350</td><td class="price">735</td></tr>
+          <tr><td class="model">PTM-GP-450</td><td class="price">735</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>PTM-G — PT-Mount Vibration Isolating Rubber</h3>
+        <table>
+          <tr><th>รุ่น</th><th>รุ่นเก่า</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">PTM-G-20</td><td class="model">PTM-01</td><td class="price">125</td></tr>
+          <tr><td class="model">PTM-G-35</td><td class="model">PTM-02</td><td class="price">125</td></tr>
+          <tr><td class="model">PTM-G-70</td><td class="model">PTM-04</td><td class="price">210</td></tr>
+          <tr><td class="model">PTM-G-120</td><td class="model">PTM-06</td><td class="price">245</td></tr>
+          <tr><td class="model">PTM-G-175</td><td class="model">PTM-08</td><td class="price">320</td></tr>
+          <tr><td class="model">PTM-G-335</td><td class="model">PTM-09</td><td class="price">420</td></tr>
+          <tr><td class="model">PTM-G-435</td><td class="model">PTM-10</td><td class="price">520</td></tr>
+          <tr><td class="model">PTM-G-600</td><td class="model">PTM-11</td><td class="price">735</td></tr>
+          <tr><td class="model">PTM-G-700</td><td class="model">PTM-12</td><td class="price">1,225</td></tr>
+          <tr><td class="model">PTM-G-1500</td><td class="model">PTM-13</td><td class="price">2,100</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>PT-MAT — Vibration Isolating Rubber Pad</h3>
+        <table>
+          <tr><th>รุ่น</th><th>จำนวน</th><th class="price" style="text-align:right">ราคา (บาท/กล่อง)</th></tr>
+          <tr><td class="model">PT-1030</td><td>10 ชิ้น/กล่อง</td><td class="price">200</td></tr>
+          <tr><td class="model">PT-1530</td><td>5 ชิ้น/กล่อง</td><td class="price">980</td></tr>
+          <tr><td class="model">PT-2030</td><td>5 ชิ้น/กล่อง</td><td class="price">1,270</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>PTH-G — Vibration Isolating Rubber Hanger</h3>
+        <table>
+          <tr><th>ขนาด</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td>25</td><td class="price">140</td></tr>
+          <tr><td>35</td><td class="price">140</td></tr>
+          <tr><td>50</td><td class="price">140</td></tr>
+          <tr><td>80</td><td class="price">240</td></tr>
+          <tr><td>120</td><td class="price">240</td></tr>
+          <tr><td>150</td><td class="price">240</td></tr>
+          <tr><td>200</td><td class="price">380</td></tr>
+          <tr><td>300</td><td class="price">380</td></tr>
+          <tr><td>450</td><td class="price">380</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== FLEXIBLE JOINTS ========== -->
+  <div class="section" data-cat="flexible" id="sec-flex">
+    <div class="section-header" onclick="toggleSection('sec-flex')">
+      <h2>Flexible Joint / Flexible Hose</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">74 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Twinflex -->
+      <div class="subsection">
+        <h3>Twinflex — Rubber Flexible Joint (Flange: FCD45, Flange 32A-150A / Screw 15A-50A)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>ความยาว</th><th>JIS10K</th><th>ANSI150</th><th>ANSI300</th><th>PN16</th><th class="price" style="text-align:right">Screw Ends</th></tr>
+          <tr><td>15A (1/2")</td><td>120mm</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="price">1,120</td></tr>
+          <tr><td>20A (3/4")</td><td>120mm</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="price">1,155</td></tr>
+          <tr><td>25A (1")</td><td>120mm</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="price">1,260</td></tr>
+          <tr><td>32A (1-1/4")</td><td>175mm</td><td>875</td><td>900</td><td>-</td><td>-</td><td class="price">1,680</td></tr>
+          <tr><td>40A (1-1/2")</td><td>175mm</td><td>945</td><td>945</td><td>-</td><td>1,365</td><td class="price">1,820</td></tr>
+          <tr><td>50A (2")</td><td>175mm</td><td>1,050</td><td>1,120</td><td>1,780</td><td>1,680</td><td class="price">2,135</td></tr>
+          <tr><td>65A (2-1/2")</td><td>175mm</td><td>1,365</td><td>1,290</td><td>2,200</td><td>1,995</td><td class="price">-</td></tr>
+          <tr><td>80A (3")</td><td>175mm</td><td>1,470</td><td>1,540</td><td>2,550</td><td>2,275</td><td class="price">-</td></tr>
+          <tr><td>100A (4")</td><td>225mm</td><td>1,950</td><td>2,200</td><td>3,500</td><td>2,975</td><td class="price">-</td></tr>
+          <tr><td>125A (5")</td><td>225mm</td><td>2,760</td><td>2,690</td><td>5,145</td><td>3,990</td><td class="price">-</td></tr>
+          <tr><td>150A (6")</td><td>225mm</td><td>3,320</td><td>3,150</td><td>8,435</td><td>4,995</td><td class="price">-</td></tr>
+        </table>
+      </div>
+
+      <!-- Tozenflex -->
+      <div class="subsection">
+        <h3>Tozenflex — Rubber Flexible Joint (Flange: FCD45, Flange 32A-150A / Screw 25A-50A)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>ความยาว</th><th>JIS10K</th><th>ANSI150</th><th>ANSI300</th><th>PN16</th><th class="price" style="text-align:right">Screw Ends</th></tr>
+          <tr><td>25A (1")</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="price">1,155</td></tr>
+          <tr><td>32A (1-1/4")</td><td>150mm</td><td>840</td><td>840</td><td>860</td><td>-</td><td class="price">1,365</td></tr>
+          <tr><td>40A (1-1/2")</td><td>150mm</td><td>875</td><td>845</td><td>1,015</td><td>1,190</td><td class="price">1,435</td></tr>
+          <tr><td>50A (2")</td><td>150mm</td><td>1,015</td><td>1,020</td><td>1,500</td><td>1,365</td><td class="price">2,030</td></tr>
+          <tr><td>65A (2-1/2")</td><td>150mm</td><td>1,260</td><td>1,190</td><td>2,100</td><td>1,750</td><td class="price">-</td></tr>
+          <tr><td>80A (3")</td><td>150mm</td><td>1,400</td><td>1,400</td><td>2,660</td><td>1,925</td><td class="price">-</td></tr>
+          <tr><td>100A (4")</td><td>150mm</td><td>1,820</td><td>1,925</td><td>3,465</td><td>2,275</td><td class="price">-</td></tr>
+          <tr><td>125A (5")</td><td>150mm</td><td>2,200</td><td>2,200</td><td>3,850</td><td>3,010</td><td class="price">-</td></tr>
+          <tr><td>150A (6")</td><td>150mm</td><td>2,940</td><td>2,800</td><td>4,725</td><td>4,130</td><td class="price">-</td></tr>
+        </table>
+      </div>
+
+      <!-- SF-100 -->
+      <div class="subsection">
+        <h3>SF-100 — Stainless Steel Flexible Joint (Both End Female Union BSPT: FCMB, SUS304, 10 Bar)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>ความยาว</th><th class="price" style="text-align:right">FCMB Union (บาท/ชิ้น)</th></tr>
+          <tr><td>15A</td><td>30 cm</td><td class="price">560</td></tr>
+          <tr><td>15A</td><td>50 cm</td><td class="price">595</td></tr>
+          <tr><td>20A</td><td>30 cm</td><td class="price">665</td></tr>
+          <tr><td>20A</td><td>50 cm</td><td class="price">700</td></tr>
+          <tr><td>25A</td><td>30 cm</td><td class="price">770</td></tr>
+          <tr><td>25A</td><td>50 cm</td><td class="price">840</td></tr>
+          <tr><td>32A</td><td>30 cm</td><td class="price">980</td></tr>
+          <tr><td>32A</td><td>50 cm</td><td class="price">1,080</td></tr>
+          <tr><td>40A</td><td>30 cm</td><td class="price">1,150</td></tr>
+          <tr><td>40A</td><td>50 cm</td><td class="price">1,295</td></tr>
+          <tr><td>50A</td><td>30 cm</td><td class="price">1,610</td></tr>
+          <tr><td>50A</td><td>50 cm</td><td class="price">1,680</td></tr>
+        </table>
+      </div>
+
+      <!-- SF-6700 -->
+      <div class="subsection">
+        <h3>SF-6700 — Stainless Steel Flexible Hose with MS Flange (SUS304, all stainless)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>ความยาว</th><th>SF-6721 JIS10K</th><th class="price" style="text-align:right">SF-6723 ANSI150</th></tr>
+          <tr><td>15A</td><td>30 cm</td><td>945</td><td class="price">435</td></tr>
+          <tr><td>15A</td><td>50 cm</td><td>945</td><td class="price">800</td></tr>
+          <tr><td>20A</td><td>30 cm</td><td>945</td><td class="price">800</td></tr>
+          <tr><td>20A</td><td>50 cm</td><td>1,015</td><td class="price">840</td></tr>
+          <tr><td>25A</td><td>30 cm</td><td>1,085</td><td class="price">875</td></tr>
+          <tr><td>25A</td><td>50 cm</td><td>1,155</td><td class="price">980</td></tr>
+          <tr><td>32A</td><td>30 cm</td><td>1,225</td><td class="price">1,050</td></tr>
+          <tr><td>32A</td><td>50 cm</td><td>1,330</td><td class="price">1,190</td></tr>
+          <tr><td>40A</td><td>30 cm</td><td>1,435</td><td class="price">1,120</td></tr>
+          <tr><td>40A</td><td>50 cm</td><td>1,575</td><td class="price">1,225</td></tr>
+          <tr><td>50A</td><td>30 cm</td><td>1,785</td><td class="price">1,715</td></tr>
+          <tr><td>50A</td><td>50 cm</td><td>1,925</td><td class="price">1,890</td></tr>
+          <tr><td>65A</td><td>30 cm</td><td>2,835</td><td class="price">2,765</td></tr>
+          <tr><td>65A</td><td>50 cm</td><td>3,080</td><td class="price">2,975</td></tr>
+          <tr><td>80A</td><td>30 cm</td><td>3,115</td><td class="price">3,325</td></tr>
+          <tr><td>80A</td><td>50 cm</td><td>3,430</td><td class="price">3,675</td></tr>
+          <tr><td>100A</td><td>30 cm</td><td>3,675</td><td class="price">4,065</td></tr>
+          <tr><td>100A</td><td>50 cm</td><td>4,060</td><td class="price">4,515</td></tr>
+          <tr><td>125A</td><td>30 cm</td><td>4,830</td><td class="price">5,000</td></tr>
+          <tr><td>125A</td><td>50 cm</td><td>5,285</td><td class="price">5,565</td></tr>
+          <tr><td>150A</td><td>30 cm</td><td>5,915</td><td class="price">5,670</td></tr>
+          <tr><td>150A</td><td>50 cm</td><td>6,440</td><td class="price">6,330</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== WEKSLER ========== -->
+  <div class="section" data-cat="weksler" id="sec-weksler">
+    <div class="section-header" onclick="toggleSection('sec-weksler')">
+      <h2>WEKSLER — Pressure Gauge / Thermometer / Thermowell</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge">27 รายการ</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: MJMK International Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 เมษายน 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — WEKSLER</h3>
+        <table>
+          <tr><th>รุ่น</th><th>คำอธิบาย</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">UA25</td><td>Pressure Gauge</td><td class="price">400</td></tr>
+          <tr><td class="model">UA35</td><td>Pressure Gauge</td><td class="price">500</td></tr>
+          <tr><td class="model">BY12</td><td>Pressure Gauge</td><td class="price">น้ำมัน 750 / แห้ง 700</td></tr>
+          <tr><td class="model">BY14</td><td>Pressure Gauge</td><td class="price">น้ำมัน 1,400 / แห้ง 1,300</td></tr>
+          <tr><td class="model">BY42</td><td>Pressure Gauge</td><td class="price">น้ำมัน 1,350 / แห้ง 1,300</td></tr>
+          <tr><td class="model">BA4C</td><td>Pressure Gauge (แบบแห้ง)</td><td class="price">2,200</td></tr>
+          <tr><td class="model">BY4C</td><td>Pressure Gauge (แบบน้ำมัน)</td><td class="price">2,300</td></tr>
+          <tr><td class="model">EA14</td><td>Pressure Gauge</td><td class="price">600</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — IK Series</h3>
+        <table>
+          <tr><th>รุ่น</th><th>หน่วย</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">60-L-A</td><td>Kg/Cm²</td><td class="price">น้ำมัน 650 / แห้ง 600</td></tr>
+          <tr><td class="model">60-L-A</td><td>MPA</td><td class="price">850</td></tr>
+          <tr><td class="model">100-L-A</td><td>Kg/Cm²</td><td class="price">น้ำมัน 1,350 / แห้ง 1,250</td></tr>
+          <tr><td class="model">100-L-A</td><td>MPA</td><td class="price">1,550</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>อุปกรณ์เสริม (Accessories)</h3>
+        <table>
+          <tr><th>รุ่น</th><th>คำอธิบาย</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">BW-42</td><td>Pressure Snubber (Brass) 1/4"</td><td class="price">180</td></tr>
+          <tr><td class="model">BBV-4</td><td>Needle Valve (Brass) 1/4"</td><td class="price">200</td></tr>
+          <tr><td class="model">A03I</td><td>Siphon 1/4" NPT, Steel</td><td class="price">250</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Thermometer — WEKSLER</h3>
+        <table>
+          <tr><th>รุ่น</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">E520L, R</td><td class="price">900</td></tr>
+          <tr><td class="model">S520L, R</td><td class="price">1,150</td></tr>
+          <tr><td class="model">S540L, R</td><td class="price">1,400</td></tr>
+          <tr><td class="model">A735A</td><td class="price">1,200</td></tr>
+          <tr><td class="model">A935A</td><td class="price">1,250</td></tr>
+          <tr><td class="model">A960A</td><td class="price">1,750</td></tr>
+          <tr><td class="model">A990A</td><td class="price">2,350</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Thermowell — WEKSLER (Brass)</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ขนาด / วัสดุ</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">W3B3</td><td>Brass</td><td class="price">180</td></tr>
+          <tr><td class="model">W5B3</td><td>4" Brass</td><td class="price">350</td></tr>
+          <tr><td class="model">G1E3D2</td><td>3.5" Brass</td><td class="price">200</td></tr>
+          <tr><td class="model">G1M3D2</td><td>6" Brass</td><td class="price">400</td></tr>
+          <tr><td class="model">G1S3D2</td><td>9" Brass</td><td class="price">1,050</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== KITZ BRASS/BRONZE ========== -->
+  <div class="section" data-cat="kitz" id="sec-kitz-brass">
+    <div class="section-header" onclick="toggleSection('sec-kitz-brass')">
+      <h2>KITZ — Brass / Bronze Valve (Ball / Gate / Globe / Check / Strainer)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#276749">Brass &amp; Bronze</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ <strong>4 กุมภาพันธ์ 2569</strong> (RE-423) &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Ball Valve — Brass (Threaded) <span class="tag tag-screw">Screwed</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>SZA<br><small>Brass 600</small></th><th>T<br><small>Brass 400</small></th><th>SZK<br><small>Brass PN30</small></th><th>TK<br><small>Brass 600</small></th><th>TKT<br><small>Brass 600</small></th><th>TN<br><small>Brass 400</small></th><th>AKTAF<br><small>Brass 600</small></th></tr>
+          <tr><td>1/4" (8A)</td><td class="price">485</td><td class="price">620</td><td>—</td><td class="price">470</td><td class="price">480</td><td class="price">795</td><td class="price">755</td></tr>
+          <tr><td>3/8" (10A)</td><td class="price">510</td><td class="price">640</td><td>—</td><td class="price">560</td><td class="price">565</td><td class="price">835</td><td class="price">755</td></tr>
+          <tr><td>1/2" (15A)</td><td class="price">540</td><td class="price">720</td><td class="price">355</td><td class="price">635</td><td class="price">645</td><td class="price">1,005</td><td class="price">835</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">705</td><td class="price">915</td><td class="price">455</td><td class="price">810</td><td class="price">860</td><td class="price">1,115</td><td class="price">1,060</td></tr>
+          <tr><td>1" (25A)</td><td class="price">1,235</td><td class="price">1,255</td><td class="price">620</td><td class="price">1,130</td><td class="price">1,325</td><td class="price">1,460</td><td class="price">1,660</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">2,135</td><td class="price">1,685</td><td class="price">835</td><td class="price">1,775</td><td class="price">1,785</td><td class="price">2,415</td><td class="price">2,165</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">3,155</td><td class="price">2,265</td><td class="price">1,120</td><td class="price">2,135</td><td class="price">2,195</td><td class="price">2,915</td><td class="price">3,185</td></tr>
+          <tr><td>2" (50A)</td><td class="price">5,395</td><td class="price">3,730</td><td class="price">1,840</td><td class="price">3,150</td><td class="price">3,545</td><td class="price">4,660</td><td class="price">4,820</td></tr>
+          <tr><td>2.1/2" (65A)</td><td class="price">14,165</td><td class="price">8,665</td><td>—</td><td>—</td><td>—</td><td class="price">12,115</td><td>—</td></tr>
+          <tr><td>3" (80A)</td><td class="price">19,570</td><td class="price">14,230</td><td>—</td><td>—</td><td>—</td><td class="price">18,730</td><td>—</td></tr>
+          <tr><td>4" (100A)</td><td class="price">39,225</td><td class="price">21,000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Ball Valve — Bronze (Threaded) <span class="tag tag-screw">Screwed</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>TL<br><small>Bronze 400</small></th></tr>
+          <tr><td>1/2" (15A)</td><td class="price">1,610</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">2,070</td></tr>
+          <tr><td>1" (25A)</td><td class="price">2,900</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">4,240</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">5,615</td></tr>
+          <tr><td>2" (50A)</td><td class="price">8,125</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Gate Valve — Brass / Bronze <span class="tag tag-screw">Screwed</span> <span class="tag tag-flange">Flanged</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>FH<br><small>Brass 125 Scr.</small></th><th>H<br><small>Bronze 125 Scr.</small></th><th>E<br><small>Bronze 150 Scr.</small></th><th>EB/EBH<br><small>Bronze 150 Flg.</small></th><th>TB<br><small>Bronze 10K Flg.</small></th><th>AK125M<br><small>Bronze 125 Scr.</small></th></tr>
+          <tr><td>1/4" (8A)</td><td class="price">430</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>3/8" (10A)</td><td class="price">430</td><td class="price">530</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>1/2" (15A)</td><td class="price">465</td><td class="price">585</td><td class="price">815</td><td class="price">3,265</td><td class="price">5,240</td><td class="price">1,440</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">580</td><td class="price">710</td><td class="price">1,085</td><td class="price">4,265</td><td class="price">6,175</td><td class="price">1,905</td></tr>
+          <tr><td>1" (25A)</td><td class="price">810</td><td class="price">985</td><td class="price">1,590</td><td class="price">6,375</td><td class="price">9,110</td><td class="price">2,810</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">1,135</td><td class="price">1,245</td><td class="price">2,455</td><td class="price">8,330</td><td class="price">11,810</td><td class="price">3,915</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">1,445</td><td class="price">1,675</td><td class="price">3,195</td><td class="price">9,755</td><td class="price">15,170</td><td class="price">5,580</td></tr>
+          <tr><td>2" (50A)</td><td class="price">2,160</td><td class="price">2,665</td><td class="price">4,960</td><td class="price">13,860</td><td class="price">17,915</td><td class="price">8,275</td></tr>
+          <tr><td>2.1/2" (65A)</td><td class="price">4,250</td><td class="price">6,050</td><td class="price">8,135</td><td class="price">23,875</td><td class="price">31,355</td><td class="price">14,740</td></tr>
+          <tr><td>3" (80A)</td><td class="price">5,805</td><td class="price">8,325</td><td class="price">12,200</td><td class="price">31,065</td><td class="price">37,155</td><td class="price">20,105</td></tr>
+          <tr><td>4" (100A)</td><td>—</td><td class="price">18,480</td><td>—</td><td class="price">62,640</td><td class="price">59,655</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Globe Valve — Bronze <span class="tag tag-screw">Screwed</span> <span class="tag tag-flange">Flanged</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>A/AKA<br><small>Bronze 100 Scr.</small></th><th>C/AKC<br><small>Bronze 150 Scr.</small></th><th>G/AKG<br><small>Bronze 125 Scr.</small></th><th>B/BH<br><small>Bronze 150 Flg.</small></th><th>CA<br><small>Bronze 150 Scr.</small></th></tr>
+          <tr><td>1/4" (8A)</td><td class="price">395</td><td class="price">410</td><td class="price">645</td><td>—</td><td class="price">600</td></tr>
+          <tr><td>3/8" (10A)</td><td class="price">410</td><td class="price">430</td><td class="price">780</td><td>—</td><td class="price">625</td></tr>
+          <tr><td>1/2" (15A)</td><td class="price">455</td><td class="price">555</td><td class="price">810</td><td class="price">3,370</td><td class="price">770</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">540</td><td class="price">795</td><td class="price">1,175</td><td class="price">3,875</td><td class="price">1,140</td></tr>
+          <tr><td>1" (25A)</td><td class="price">780</td><td class="price">1,060</td><td class="price">1,425</td><td class="price">5,630</td><td class="price">1,800</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">1,085</td><td class="price">1,690</td><td class="price">2,065</td><td class="price">7,205</td><td class="price">2,740</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">1,535</td><td class="price">2,285</td><td class="price">2,925</td><td class="price">8,755</td><td class="price">3,580</td></tr>
+          <tr><td>2" (50A)</td><td class="price">2,115</td><td class="price">3,825</td><td class="price">4,610</td><td class="price">12,860</td><td class="price">5,960</td></tr>
+          <tr><td>2.1/2" (65A)</td><td class="price">4,330</td><td class="price">6,095</td><td class="price">8,850</td><td class="price">19,365</td><td class="price">11,040</td></tr>
+          <tr><td>3" (80A)</td><td class="price">5,790</td><td class="price">8,735</td><td class="price">11,855</td><td class="price">24,090</td><td class="price">15,145</td></tr>
+          <tr><td>4" (100A)</td><td class="price">13,025</td><td>—</td><td>—</td><td class="price">50,655</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Check Valve — Bronze</h3>
+        <table>
+          <tr><th>ขนาด</th><th>R<br><small>Bronze 125 Scr.</small></th><th>F<br><small>Bronze 150 Scr.</small></th><th>YR<br><small>Bronze 150 Scr.</small></th></tr>
+          <tr><td>3/8" (10A)</td><td class="price">490</td><td class="price">395</td><td class="price">660</td></tr>
+          <tr><td>1/2" (15A)</td><td class="price">490</td><td class="price">455</td><td class="price">710</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">695</td><td class="price">585</td><td class="price">1,025</td></tr>
+          <tr><td>1" (25A)</td><td class="price">1,075</td><td class="price">855</td><td class="price">1,520</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">1,545</td><td class="price">1,285</td><td class="price">2,180</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">2,015</td><td class="price">1,830</td><td class="price">2,900</td></tr>
+          <tr><td>2" (50A)</td><td class="price">3,170</td><td class="price">2,830</td><td class="price">4,435</td></tr>
+          <tr><td>2.1/2" (65A)</td><td class="price">5,325</td><td class="price">5,365</td><td class="price">11,875</td></tr>
+          <tr><td>3" (80A)</td><td class="price">7,225</td><td class="price">7,710</td><td>—</td></tr>
+          <tr><td>4" (100A)</td><td class="price">14,400</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Strainer &amp; Needle Valve</h3>
+        <table>
+          <tr><th>ขนาด</th><th>RF<br><small>Bronze 10K Scr.</small></th><th>Y<br><small>Bronze 150 Scr.</small></th><th>N2-A<br><small>Needle Brass 20K</small></th><th>N2-B<br><small>Needle Brass 20K</small></th></tr>
+          <tr><td>1/8" (6A)</td><td>—</td><td>—</td><td class="price">780</td><td class="price">780</td></tr>
+          <tr><td>1/4" (8A)</td><td>—</td><td>—</td><td class="price">780</td><td class="price">780</td></tr>
+          <tr><td>3/8" (10A)</td><td>—</td><td class="price">630</td><td class="price">1,040</td><td class="price">1,040</td></tr>
+          <tr><td>1/2" (15A)</td><td class="price">660</td><td class="price">675</td><td class="price">2,450</td><td class="price">2,640</td></tr>
+          <tr><td>3/4" (20A)</td><td class="price">905</td><td class="price">975</td><td>—</td><td>—</td></tr>
+          <tr><td>1" (25A)</td><td class="price">1,275</td><td class="price">1,445</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/4" (32A)</td><td class="price">1,735</td><td class="price">2,075</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/2" (40A)</td><td class="price">2,395</td><td class="price">2,760</td><td>—</td><td>—</td></tr>
+          <tr><td>2" (50A)</td><td class="price">3,785</td><td class="price">4,220</td><td>—</td><td>—</td></tr>
+          <tr><td>2.1/2" (65A)</td><td>—</td><td class="price">11,130</td><td>—</td><td>—</td></tr>
+          <tr><td>3" (80A)</td><td>—</td><td class="price">14,685</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== KITZ CAST IRON ========== -->
+  <div class="section" data-cat="kitz" id="sec-kitz-ci">
+    <div class="section-header" onclick="toggleSection('sec-kitz-ci')">
+      <h2>KITZ — Cast Iron Valve (Gate / Globe / Ball / Check / Strainer)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#553c9a">Cast Iron</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 มกราคม 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Gate Valve — Cast Iron Flanged <span class="tag tag-flange">Flanged</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FCL<br><small>CI 10K</small></th><th>125FCL<br><small>CI 125</small></th></tr>
+          <tr><td>40A</td><td class="price">8,655</td><td>—</td></tr>
+          <tr><td>50A</td><td class="price">9,415</td><td class="price">9,415</td></tr>
+          <tr><td>65A</td><td class="price">10,965</td><td class="price">10,965</td></tr>
+          <tr><td>80A</td><td class="price">13,695</td><td class="price">13,695</td></tr>
+          <tr><td>100A</td><td class="price">19,610</td><td class="price">19,610</td></tr>
+          <tr><td>125A</td><td class="price">27,660</td><td class="price">27,660</td></tr>
+          <tr><td>150A</td><td class="price">36,555</td><td class="price">36,555</td></tr>
+          <tr><td>200A</td><td class="price">59,585</td><td class="price">59,585</td></tr>
+          <tr><td>250A</td><td class="price">93,300</td><td class="price">93,300</td></tr>
+          <tr><td>300A</td><td class="price">125,830</td><td class="price">125,830</td></tr>
+          <tr><td>350A</td><td class="price">217,420</td><td class="price">217,420</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Globe Valve — Cast Iron Flanged <span class="tag tag-flange">Flanged</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FCJ<br><small>CI 10K</small></th><th>125FCJ<br><small>CI 125</small></th></tr>
+          <tr><td>40A</td><td class="price">8,655</td><td>—</td></tr>
+          <tr><td>50A</td><td class="price">9,415</td><td class="price">9,415</td></tr>
+          <tr><td>65A</td><td class="price">10,965</td><td class="price">10,965</td></tr>
+          <tr><td>80A</td><td class="price">13,695</td><td class="price">13,695</td></tr>
+          <tr><td>100A</td><td class="price">19,610</td><td class="price">19,610</td></tr>
+          <tr><td>125A</td><td class="price">27,660</td><td class="price">27,660</td></tr>
+          <tr><td>150A</td><td class="price">36,555</td><td class="price">36,555</td></tr>
+          <tr><td>200A</td><td class="price">59,585</td><td class="price">59,585</td></tr>
+          <tr><td>250A</td><td class="price">93,300</td><td class="price">93,300</td></tr>
+          <tr><td>300A</td><td class="price">125,830</td><td class="price">125,830</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Ball Valve — Cast Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FCT<br><small>CI 10K Scr.</small></th><th>10FCTB<br><small>CI 10K Flg.</small></th><th>125FCTB<br><small>CI 125 Flg.</small></th></tr>
+          <tr><td>3/8"</td><td class="price">2,410</td><td>—</td><td>—</td></tr>
+          <tr><td>1/2"</td><td class="price">2,530</td><td class="price">3,620</td><td class="price">3,620</td></tr>
+          <tr><td>3/4"</td><td class="price">3,300</td><td class="price">4,020</td><td class="price">4,020</td></tr>
+          <tr><td>1"</td><td class="price">3,795</td><td class="price">5,395</td><td class="price">5,395</td></tr>
+          <tr><td>1.1/4"</td><td class="price">5,145</td><td class="price">7,400</td><td class="price">7,400</td></tr>
+          <tr><td>1.1/2"</td><td class="price">6,455</td><td class="price">8,900</td><td class="price">8,900</td></tr>
+          <tr><td>2"</td><td class="price">8,035</td><td class="price">10,745</td><td class="price">10,745</td></tr>
+          <tr><td>2.1/2"</td><td class="price">16,470</td><td class="price">18,050</td><td class="price">18,050</td></tr>
+          <tr><td>3"</td><td class="price">20,965</td><td class="price">23,070</td><td class="price">23,070</td></tr>
+          <tr><td>4"</td><td>—</td><td class="price">33,020</td><td class="price">33,020</td></tr>
+          <tr><td>5"</td><td>—</td><td class="price">62,350</td><td>—</td></tr>
+          <tr><td>6"</td><td>—</td><td class="price">86,645</td><td>—</td></tr>
+          <tr><td>8"</td><td>—</td><td class="price">152,320</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Check Valve — Cast Iron Flanged</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FCO<br><small>CI 10K Flg. Swing</small></th><th>125FCO<br><small>CI 125 Flg.</small></th><th>10FWZ<br><small>CI 10K Wafer</small></th></tr>
+          <tr><td>40A</td><td class="price">7,810</td><td class="price">7,810</td><td>—</td></tr>
+          <tr><td>50A</td><td class="price">8,370</td><td class="price">8,370</td><td class="price">10,390</td></tr>
+          <tr><td>65A</td><td class="price">10,620</td><td class="price">10,620</td><td class="price">11,525</td></tr>
+          <tr><td>80A</td><td class="price">12,840</td><td class="price">12,840</td><td class="price">13,415</td></tr>
+          <tr><td>100A</td><td class="price">18,830</td><td class="price">18,830</td><td class="price">17,105</td></tr>
+          <tr><td>125A</td><td class="price">29,450</td><td class="price">29,450</td><td class="price">22,580</td></tr>
+          <tr><td>150A</td><td class="price">37,835</td><td class="price">37,835</td><td class="price">29,945</td></tr>
+          <tr><td>200A</td><td class="price">66,765</td><td class="price">66,765</td><td class="price">44,390</td></tr>
+          <tr><td>250A</td><td class="price">105,285</td><td>—</td><td class="price">75,945</td></tr>
+          <tr><td>300A</td><td>—</td><td>—</td><td class="price">108,625</td></tr>
+          <tr><td>350A</td><td>—</td><td>—</td><td class="price">190,795</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Y-Pattern Strainer — Cast Iron <span class="tag tag-flange">Flanged</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FCY<br><small>CI 10K</small></th><th>125FCY<br><small>CI 125</small></th></tr>
+          <tr><td>3/8"</td><td class="price">1,580</td><td>—</td></tr>
+          <tr><td>1/2"</td><td class="price">1,715</td><td>—</td></tr>
+          <tr><td>3/4"</td><td class="price">2,075</td><td>—</td></tr>
+          <tr><td>1"</td><td class="price">2,730</td><td>—</td></tr>
+          <tr><td>1.1/4"</td><td class="price">3,640</td><td>—</td></tr>
+          <tr><td>1.1/2"</td><td class="price">4,450</td><td>—</td></tr>
+          <tr><td>2"</td><td class="price">5,550</td><td>—</td></tr>
+          <tr><td>2.1/2"</td><td class="price">9,080</td><td>—</td></tr>
+          <tr><td>3"</td><td class="price">10,965</td><td class="price">10,965</td></tr>
+          <tr><td>4"</td><td class="price">15,330</td><td class="price">15,330</td></tr>
+          <tr><td>5"</td><td class="price">23,380</td><td>—</td></tr>
+          <tr><td>6"</td><td class="price">32,365</td><td class="price">32,365</td></tr>
+          <tr><td>8"</td><td class="price">48,110</td><td>—</td></tr>
+          <tr><td>10"</td><td class="price">82,695</td><td>—</td></tr>
+          <tr><td>12"</td><td class="price">138,670</td><td>—</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== KITZ DUCTILE IRON ========== -->
+  <div class="section" data-cat="kitz" id="sec-kitz-di">
+    <div class="section-header" onclick="toggleSection('sec-kitz-di')">
+      <h2>KITZ — Ductile Iron Valve (Gate / Globe / Ball / Strainer / Check)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#744210">Ductile Iron</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 มกราคม 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Gate Valve — Ductile Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10SMS<br><small>10K Scr.</small></th><th>10SMBF<br><small>10K Flg. (small)</small></th><th>10SMBOF<br><small>10K Flg.</small></th><th>150SMBO<br><small>150 Flg.</small></th></tr>
+          <tr><td>1/2"</td><td class="price">2,060</td><td class="price">5,510</td><td>—</td><td>—</td></tr>
+          <tr><td>3/4"</td><td class="price">2,675</td><td class="price">5,740</td><td>—</td><td>—</td></tr>
+          <tr><td>1"</td><td class="price">3,520</td><td class="price">7,345</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/4"</td><td class="price">4,030</td><td class="price">9,050</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/2"</td><td class="price">5,150</td><td class="price">11,395</td><td>—</td><td>—</td></tr>
+          <tr><td>2"</td><td class="price">7,495</td><td class="price">16,350</td><td>—</td><td>—</td></tr>
+          <tr><td>40A</td><td>—</td><td>—</td><td class="price">13,370</td><td class="price">13,370</td></tr>
+          <tr><td>50A</td><td>—</td><td>—</td><td class="price">14,625</td><td class="price">14,625</td></tr>
+          <tr><td>65A</td><td>—</td><td>—</td><td class="price">18,055</td><td class="price">18,055</td></tr>
+          <tr><td>80A</td><td>—</td><td>—</td><td class="price">23,165</td><td class="price">23,165</td></tr>
+          <tr><td>100A</td><td>—</td><td>—</td><td class="price">27,920</td><td class="price">27,920</td></tr>
+          <tr><td>125A</td><td>—</td><td>—</td><td class="price">40,935</td><td class="price">40,935</td></tr>
+          <tr><td>150A</td><td>—</td><td>—</td><td class="price">57,855</td><td class="price">57,855</td></tr>
+          <tr><td>200A</td><td>—</td><td>—</td><td class="price">81,730</td><td class="price">81,730</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Globe Valve — Ductile Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10SJ<br><small>10K Scr.</small></th><th>10SJBF<br><small>10K Flg.</small></th><th>10SP<br><small>10K Scr. Y-Pattern</small></th><th>10SPBF<br><small>10K Flg. Y-Pattern</small></th></tr>
+          <tr><td>1/4"</td><td class="price">985</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>3/8"</td><td class="price">985</td><td class="price">1,695</td><td>—</td><td>—</td></tr>
+          <tr><td>1/2"</td><td class="price">1,030</td><td class="price">1,920</td><td>—</td><td>—</td></tr>
+          <tr><td>3/4"</td><td class="price">1,250</td><td class="price">2,055</td><td>—</td><td>—</td></tr>
+          <tr><td>1"</td><td class="price">1,550</td><td class="price">2,885</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/4"</td><td class="price">2,110</td><td class="price">4,060</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/2"</td><td class="price">2,705</td><td class="price">5,220</td><td>—</td><td>—</td></tr>
+          <tr><td>2"</td><td class="price">3,995</td><td class="price">6,685</td><td>—</td><td>—</td></tr>
+          <tr><td>2.1/2"</td><td class="price">9,870</td><td class="price">14,280</td><td>—</td><td>—</td></tr>
+          <tr><td>3"</td><td class="price">11,895</td><td class="price">16,795</td><td>—</td><td>—</td></tr>
+          <tr><td>40A</td><td>—</td><td>—</td><td class="price">7,575</td><td class="price">11,540</td></tr>
+          <tr><td>50A</td><td>—</td><td>—</td><td class="price">8,225</td><td class="price">13,375</td></tr>
+          <tr><td>65A</td><td>—</td><td>—</td><td class="price">10,640</td><td class="price">17,435</td></tr>
+          <tr><td>80A</td><td>—</td><td>—</td><td class="price">12,840</td><td class="price">21,480</td></tr>
+          <tr><td>100A</td><td>—</td><td>—</td><td class="price">19,360</td><td class="price">29,540</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Ball Valve — Ductile Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>400STZ<br><small>400 Scr.</small></th><th>20ST<br><small>20K Scr.</small></th><th>10STBF<br><small>10K Flg.</small></th><th>20STLB<br><small>20K Flg.</small></th></tr>
+          <tr><td>1/4"</td><td class="price">730</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>3/8"</td><td class="price">740</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>1/2"</td><td class="price">770</td><td class="price">3,050</td><td class="price">4,180</td><td class="price">6,455</td></tr>
+          <tr><td>3/4"</td><td class="price">885</td><td class="price">3,570</td><td class="price">5,135</td><td class="price">7,105</td></tr>
+          <tr><td>1"</td><td class="price">1,215</td><td class="price">3,855</td><td class="price">6,050</td><td class="price">11,045</td></tr>
+          <tr><td>1.1/4"</td><td class="price">1,825</td><td class="price">5,440</td><td class="price">9,475</td><td class="price">14,470</td></tr>
+          <tr><td>1.1/2"</td><td class="price">2,315</td><td class="price">6,455</td><td class="price">10,265</td><td class="price">16,045</td></tr>
+          <tr><td>2"</td><td class="price">3,325</td><td class="price">8,290</td><td class="price">12,450</td><td class="price">19,990</td></tr>
+          <tr><td>2.1/2"</td><td>—</td><td>—</td><td class="price">17,530</td><td class="price">36,565</td></tr>
+          <tr><td>3"</td><td>—</td><td>—</td><td class="price">22,360</td><td class="price">49,965</td></tr>
+          <tr><td>4"</td><td>—</td><td>—</td><td class="price">31,735</td><td class="price">67,065</td></tr>
+          <tr><td>5"</td><td>—</td><td>—</td><td class="price">66,190</td><td>—</td></tr>
+          <tr><td>6"</td><td>—</td><td>—</td><td class="price">86,350</td><td class="price">144,635</td></tr>
+          <tr><td>8"</td><td>—</td><td>—</td><td class="price">153,400</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Y-Pattern Strainer — Ductile Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10FDY<br><small>10K Scr.</small></th><th>20FDY<br><small>20K Scr.</small></th><th>10FDYBF<br><small>10K Flg.</small></th><th>16FDYB<br><small>PN16 Flg.</small></th><th>20FDYB<br><small>20K Flg.</small></th></tr>
+          <tr><td>1/4"</td><td class="price">875</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>3/8"</td><td class="price">895</td><td>—</td><td class="price">4,755</td><td>—</td><td>—</td></tr>
+          <tr><td>1/2"</td><td class="price">965</td><td class="price">1,155</td><td class="price">4,820</td><td>—</td><td>—</td></tr>
+          <tr><td>3/4"</td><td class="price">1,020</td><td class="price">1,285</td><td class="price">5,225</td><td>—</td><td>—</td></tr>
+          <tr><td>1"</td><td class="price">1,430</td><td class="price">1,755</td><td class="price">6,385</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/4"</td><td class="price">1,995</td><td class="price">2,440</td><td class="price">9,170</td><td>—</td><td>—</td></tr>
+          <tr><td>1.1/2"</td><td class="price">2,790</td><td class="price">3,505</td><td class="price">10,205</td><td>—</td><td>—</td></tr>
+          <tr><td>2"</td><td class="price">3,950</td><td class="price">5,100</td><td class="price">13,080</td><td>—</td><td>—</td></tr>
+          <tr><td>2.1/2"</td><td class="price">10,755</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>3"</td><td class="price">13,510</td><td>—</td><td>—</td><td class="price">22,535</td><td class="price">26,960</td></tr>
+          <tr><td>4"</td><td>—</td><td>—</td><td>—</td><td class="price">35,560</td><td class="price">42,810</td></tr>
+          <tr><td>6"</td><td>—</td><td>—</td><td>—</td><td class="price">79,245</td><td class="price">95,500</td></tr>
+          <tr><td>8"</td><td>—</td><td>—</td><td>—</td><td class="price">151,110</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Check Valve — Ductile Iron</h3>
+        <table>
+          <tr><th>ขนาด</th><th>10SF<br><small>10K Scr. Swing</small></th><th>10SFBF<br><small>10K Flg. Swing</small></th></tr>
+          <tr><td>1/2"</td><td class="price">1,215</td><td>—</td></tr>
+          <tr><td>3/4"</td><td class="price">1,560</td><td>—</td></tr>
+          <tr><td>1"</td><td class="price">1,835</td><td>—</td></tr>
+          <tr><td>1.1/4"</td><td class="price">2,985</td><td>—</td></tr>
+          <tr><td>1.1/2"</td><td class="price">3,840</td><td class="price">6,305</td></tr>
+          <tr><td>2"</td><td class="price">6,110</td><td class="price">8,485</td></tr>
+          <tr><td>40A</td><td>—</td><td class="price">8,540</td></tr>
+          <tr><td>50A</td><td>—</td><td class="price">9,175</td></tr>
+          <tr><td>65A</td><td>—</td><td class="price">11,110</td></tr>
+          <tr><td>80A</td><td>—</td><td class="price">14,715</td></tr>
+          <tr><td>100A</td><td>—</td><td class="price">19,325</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== KITZ BUTTERFLY VALVES ========== -->
+  <div class="section" data-cat="kitz" id="sec-kitz-bfv">
+    <div class="section-header" onclick="toggleSection('sec-kitz-bfv')">
+      <h2>KITZ — Butterfly Valve (Ductile Iron / Aluminum / SUS PTFE)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#2c7a7b">Butterfly</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 มกราคม 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Ductile Iron Body (FCD450+ENP), NBR/EPDM Seat, PN16/10K Wafer <span class="tag tag-lever">Lever</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>PN16DJ/E<br><small>PN16 Wafer</small></th><th>10DJ/E<br><small>JIS 10K Wafer</small></th></tr>
+          <tr><td>50A</td><td class="price">3,010</td><td class="price">3,010</td></tr>
+          <tr><td>65A</td><td class="price">3,170</td><td class="price">3,170</td></tr>
+          <tr><td>80A</td><td class="price">3,840</td><td class="price">3,840</td></tr>
+          <tr><td>100A</td><td class="price">4,595</td><td class="price">4,595</td></tr>
+          <tr><td>125A</td><td class="price">6,070</td><td class="price">6,070</td></tr>
+          <tr><td>150A</td><td class="price">6,855</td><td class="price">6,855</td></tr>
+          <tr><td>200A</td><td class="price">10,820</td><td class="price">10,820</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Ductile Iron Body (FCD450+ENP), NBR/EPDM Seat, PN16/10K Wafer <span class="tag tag-gear">Gear</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>G-PN16DJ/E<br><small>PN16 Gear</small></th><th>G-10DJ/E<br><small>JIS 10K Gear</small></th></tr>
+          <tr><td>50A</td><td class="price">5,670</td><td class="price">5,935</td></tr>
+          <tr><td>65A</td><td class="price">5,835</td><td class="price">6,275</td></tr>
+          <tr><td>80A</td><td class="price">6,425</td><td class="price">6,935</td></tr>
+          <tr><td>100A</td><td class="price">6,995</td><td class="price">7,640</td></tr>
+          <tr><td>125A</td><td class="price">8,755</td><td class="price">10,160</td></tr>
+          <tr><td>150A</td><td class="price">9,545</td><td class="price">11,345</td></tr>
+          <tr><td>200A</td><td class="price">13,920</td><td class="price">16,475</td></tr>
+          <tr><td>250A</td><td class="price">25,095</td><td>—</td></tr>
+          <tr><td>300A</td><td class="price">29,740</td><td>—</td></tr>
+          <tr><td>350A</td><td class="price">56,775</td><td>—</td></tr>
+          <tr><td>400A</td><td class="price">80,825</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>SUS316 Body + PTFE Seat (10K/150 Wafer) <span class="tag tag-lever">Lever</span> <span class="tag tag-gear">Gear</span></h3>
+        <table>
+          <tr><th>ขนาด</th><th>10UB/150UB<br><small>Lever Wafer</small></th><th>10UBM/150UBM<br><small>Lever Wafer (M)</small></th><th>GL-10UB/GL-150UB<br><small>Gear Wafer</small></th><th>GL-10UBM/GL-150UBM<br><small>Gear Wafer (M)</small></th></tr>
+          <tr><td>50A</td><td class="price">8,310</td><td class="price">9,140</td><td class="price">11,375</td><td class="price">12,195</td></tr>
+          <tr><td>65A</td><td class="price">9,635</td><td class="price">10,450</td><td class="price">12,670</td><td class="price">13,530</td></tr>
+          <tr><td>80A</td><td class="price">12,035</td><td class="price">13,010</td><td class="price">15,095</td><td class="price">16,060</td></tr>
+          <tr><td>100A</td><td class="price">15,150</td><td class="price">16,190</td><td class="price">18,215</td><td class="price">19,240</td></tr>
+          <tr><td>125A</td><td class="price">20,095</td><td class="price">21,785</td><td class="price">23,155</td><td class="price">24,855</td></tr>
+          <tr><td>150A</td><td class="price">25,780</td><td class="price">27,685</td><td class="price">28,845</td><td class="price">30,745</td></tr>
+          <tr><td>200A</td><td class="price">40,915</td><td class="price">44,060</td><td class="price">43,990</td><td class="price">47,135</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== YOSHITAKE ========== -->
+  <div class="section" data-cat="yoshitake" id="sec-yoshitake">
+    <div class="section-header" onclick="toggleSection('sec-yoshitake')">
+      <h2>YOSHITAKE — Pressure Reducing / Safety Relief / Strainer / Expansion Joint</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#822727">YOSHITAKE</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 มกราคม 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Reducing Valve — Steam</h3>
+        <table>
+          <tr><th>ขนาด</th><th>GP-1000<br><small>10K Flg.</small></th><th>GP-1000EN<br><small>10K Flg. EN</small></th><th>GP-1010<br><small>Rc Scr.</small></th><th>GP-2000<br><small>Rc Scr. High</small></th><th>GP-2000CS<br><small>CS Body</small></th></tr>
+          <tr><td>15A</td><td class="price">11,030</td><td class="price">12,170</td><td class="price">10,810</td><td class="price">27,200</td><td class="price">64,900</td></tr>
+          <tr><td>20A</td><td class="price">11,240</td><td class="price">12,410</td><td class="price">10,990</td><td class="price">27,270</td><td class="price">68,040</td></tr>
+          <tr><td>25A</td><td class="price">12,310</td><td class="price">13,610</td><td class="price">12,080</td><td class="price">30,590</td><td class="price">75,830</td></tr>
+          <tr><td>32A</td><td class="price">16,200</td><td class="price">17,890</td><td class="price">15,930</td><td class="price">33,420</td><td class="price">98,180</td></tr>
+          <tr><td>40A</td><td class="price">16,380</td><td class="price">18,070</td><td class="price">16,140</td><td class="price">34,220</td><td class="price">100,350</td></tr>
+          <tr><td>50A</td><td class="price">18,580</td><td class="price">20,600</td><td class="price">18,240</td><td class="price">43,260</td><td class="price">119,300</td></tr>
+          <tr><td>65A</td><td class="price">26,720</td><td class="price">29,600</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>80A</td><td class="price">32,370</td><td class="price">35,770</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>100A</td><td class="price">50,140</td><td class="price">55,080</td><td>—</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Reducing Valve — Water / Air / Oil</h3>
+        <table>
+          <tr><th>ขนาด</th><th>GD-200<br><small>10K Flg.</small></th><th>GD-200H<br><small>10K Flg. HT</small></th><th>GD-20R<br><small>Rc Scr.</small></th><th>GD-24<br><small>Rc Scr.</small></th><th>GD-27<br><small>Rc Scr.</small></th><th>GD-30<br><small>Rc Scr.</small></th><th>GD-45<br><small>Rc Scr. High</small></th></tr>
+          <tr><td>15A</td><td class="price">15,150</td><td class="price">17,370</td><td class="price">5,030</td><td class="price">5,680</td><td class="price">6,630</td><td class="price">8,090</td><td class="price">13,660</td></tr>
+          <tr><td>20A</td><td class="price">15,340</td><td class="price">17,830</td><td class="price">5,500</td><td class="price">6,020</td><td class="price">7,030</td><td class="price">8,660</td><td class="price">14,580</td></tr>
+          <tr><td>25A</td><td class="price">16,720</td><td class="price">19,460</td><td class="price">6,355</td><td class="price">7,100</td><td class="price">8,295</td><td class="price">10,210</td><td class="price">17,260</td></tr>
+          <tr><td>32A</td><td class="price">21,250</td><td class="price">25,330</td><td class="price">7,680</td><td class="price">8,590</td><td class="price">9,985</td><td class="price">12,370</td><td class="price">20,680</td></tr>
+          <tr><td>40A</td><td class="price">21,410</td><td class="price">25,610</td><td class="price">9,290</td><td class="price">10,400</td><td class="price">12,020</td><td class="price">14,760</td><td class="price">24,720</td></tr>
+          <tr><td>50A</td><td class="price">24,120</td><td class="price">28,490</td><td class="price">12,100</td><td class="price">13,520</td><td class="price">15,660</td><td class="price">19,270</td><td class="price">31,890</td></tr>
+          <tr><td>65A</td><td class="price">47,330</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>80A</td><td class="price">51,930</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>100A</td><td class="price">91,190</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Safety &amp; Relief Valve</h3>
+        <table>
+          <tr><th>ขนาด</th><th>AL-301<br><small>Steam 10K Flg.</small></th><th>AL-301T<br><small>Steam 10K Flg.T</small></th><th>AL-10<br><small>Steam Rc Scr.</small></th><th>AL-150<br><small>All-purpose Scr.</small></th><th>AL-150H<br><small>HT Scr.</small></th><th>AL-400L<br><small>Steam Low-lift</small></th></tr>
+          <tr><td>15A</td><td class="price">9,300</td><td class="price">9,640</td><td class="price">8,200</td><td class="price">5,390</td><td class="price">5,840</td><td class="price">9,690</td></tr>
+          <tr><td>20A</td><td class="price">9,640</td><td class="price">10,010</td><td class="price">10,600</td><td class="price">5,840</td><td class="price">6,260</td><td class="price">10,320</td></tr>
+          <tr><td>25A</td><td class="price">10,290</td><td class="price">10,720</td><td class="price">11,400</td><td class="price">8,330</td><td class="price">8,880</td><td class="price">11,020</td></tr>
+          <tr><td>32A</td><td class="price">15,370</td><td class="price">15,990</td><td class="price">16,800</td><td class="price">9,690</td><td class="price">10,840</td><td class="price">16,400</td></tr>
+          <tr><td>40A</td><td class="price">16,060</td><td class="price">16,730</td><td class="price">18,400</td><td class="price">13,620</td><td class="price">14,920</td><td class="price">17,200</td></tr>
+          <tr><td>50A</td><td class="price">21,480</td><td class="price">22,350</td><td class="price">23,600</td><td class="price">18,460</td><td class="price">20,250</td><td class="price">22,930</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Y-Pattern Strainer (Steam / Air / Water)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>SY-40<br><small>10K Flg.</small></th><th>SY-40EN<br><small>10K Flg. EN</small></th><th>SY-5<br><small>Rc Scr.</small></th><th>SY-8<br><small>Rc Scr. HT</small></th><th>SY-17<br><small>Rc Scr. HT High</small></th></tr>
+          <tr><td>15A</td><td class="price">1,230</td><td class="price">1,400</td><td class="price">400</td><td class="price">820</td><td class="price">2,490</td></tr>
+          <tr><td>20A</td><td class="price">1,410</td><td class="price">1,620</td><td class="price">510</td><td class="price">1,010</td><td class="price">2,810</td></tr>
+          <tr><td>25A</td><td class="price">2,090</td><td class="price">2,390</td><td class="price">660</td><td class="price">1,260</td><td class="price">3,730</td></tr>
+          <tr><td>32A</td><td class="price">2,560</td><td class="price">2,920</td><td class="price">990</td><td class="price">1,710</td><td class="price">5,110</td></tr>
+          <tr><td>40A</td><td class="price">3,120</td><td class="price">3,560</td><td class="price">1,300</td><td class="price">2,220</td><td class="price">6,400</td></tr>
+          <tr><td>50A</td><td class="price">4,350</td><td class="price">4,960</td><td class="price">1,760</td><td class="price">3,130</td><td class="price">8,920</td></tr>
+          <tr><td>65A</td><td class="price">6,610</td><td class="price">7,640</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>80A</td><td class="price">8,230</td><td class="price">9,560</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>100A</td><td class="price">12,890</td><td class="price">14,810</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>125A</td><td class="price">18,660</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>150A</td><td class="price">30,060</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>200A</td><td class="price">43,020</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Expansion Joint (Bellows)</h3>
+        <table>
+          <tr><th>ขนาด</th><th>EB-1J<br><small>Rc Scr. 1-Loop</small></th><th>EB-2J<br><small>Rc Scr. 2-Loop</small></th><th>EB-11<br><small>10K Flg. 1-Loop</small></th><th>EB-12<br><small>10K Flg. 2-Loop</small></th></tr>
+          <tr><td>15A</td><td class="price">1,490</td><td class="price">2,030</td><td class="price">3,090</td><td class="price">4,110</td></tr>
+          <tr><td>20A</td><td class="price">1,640</td><td class="price">2,320</td><td class="price">3,480</td><td class="price">4,910</td></tr>
+          <tr><td>25A</td><td class="price">1,940</td><td class="price">2,730</td><td class="price">4,130</td><td class="price">5,830</td></tr>
+          <tr><td>32A</td><td class="price">2,330</td><td class="price">3,370</td><td class="price">5,020</td><td class="price">7,130</td></tr>
+          <tr><td>40A</td><td class="price">2,870</td><td class="price">4,100</td><td class="price">5,990</td><td class="price">8,490</td></tr>
+          <tr><td>50A</td><td class="price">4,090</td><td class="price">5,840</td><td class="price">8,430</td><td class="price">11,970</td></tr>
+          <tr><td>65A</td><td>—</td><td>—</td><td class="price">11,490</td><td class="price">15,980</td></tr>
+          <tr><td>80A</td><td>—</td><td>—</td><td class="price">14,840</td><td class="price">20,720</td></tr>
+          <tr><td>100A</td><td>—</td><td>—</td><td class="price">20,780</td><td class="price">28,700</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== YAMAMOTO KEIKI ========== -->
+  <div class="section" data-cat="yamamoto" id="sec-yamamoto">
+    <div class="section-header" onclick="toggleSection('sec-yamamoto')">
+      <h2>Yamamoto Keiki — Pressure Gauge / Thermometer</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge" style="background:#2c5282">Yamamoto</span>
+        <span class="toggle">▾</span>
+      </div>
+    </div>
+    <div class="section-body">
+      <div style="padding:10px 20px 4px;font-size:12px;color:#718096">
+        Supplier: K.C. Mahanakorn Co., Ltd. &nbsp;|&nbsp; ราคามีผลตั้งแต่ 1 มกราคม 2568 &nbsp;|&nbsp; ยังไม่รวม VAT 7%
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — Ordinary (Dry)</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ขนาด / Connection</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">PG-14-AR</td><td>60mm, 1/4R</td><td class="price">575</td></tr>
+          <tr><td class="model">PG-38-AR</td><td>75mm, 3/8R</td><td class="price">780</td></tr>
+          <tr><td class="model">PG-38-AR</td><td>100mm, 3/8R</td><td class="price">935</td></tr>
+          <tr><td class="model">PG-38-AG</td><td>100mm, 3/8G (Center back)</td><td class="price">4,500</td></tr>
+          <tr><td class="model">PG-14-DM</td><td>60mm, 1/4R (Dual scale)</td><td class="price">580</td></tr>
+          <tr><td class="model">PG-38-DF</td><td>75mm, 3/8R (Dual scale)</td><td class="price">780</td></tr>
+          <tr><td class="model">PG-38-DF</td><td>100mm, 3/8R (Dual scale)</td><td class="price">935</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — Glycerin Bath (Vibration Proof)</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ขนาด / Connection</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">GP-14</td><td>60mm, 1/4R</td><td class="price">1,665</td></tr>
+          <tr><td class="model">GP-38</td><td>75mm, 3/8R</td><td class="price">2,560</td></tr>
+          <tr><td class="model">GP-38</td><td>100mm, 3/8R</td><td class="price">3,310</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — Compound / Vacuum / Low Pressure</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ขนาด / ประเภท</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">CG-38</td><td>75mm Compound Gauge</td><td class="price">740</td></tr>
+          <tr><td class="model">CG-38</td><td>100mm Compound Gauge</td><td class="price">1,080</td></tr>
+          <tr><td class="model">VG-14</td><td>60mm Vacuum Gauge</td><td class="price">935</td></tr>
+          <tr><td class="model">VG-38</td><td>75mm Vacuum Gauge</td><td class="price">935</td></tr>
+          <tr><td class="model">VG-38</td><td>100mm Vacuum Gauge</td><td class="price">1,060</td></tr>
+          <tr><td class="model">SM-14-D4</td><td>40mm Small Gauge</td><td class="price">480</td></tr>
+          <tr><td class="model">SM-18-D4</td><td>50mm Small Gauge</td><td class="price">620</td></tr>
+          <tr><td class="model">SM-14-DM</td><td>40mm Small Dual Scale</td><td class="price">625</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Pressure Gauge — Weather-Proof / Stainless Steel</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ขนาด / Connection</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">WP-38</td><td>75mm Weather-Proof</td><td class="price">650</td></tr>
+          <tr><td class="model">WP-38</td><td>100mm Weather-Proof</td><td class="price">750</td></tr>
+          <tr><td class="model">E4-14</td><td>60mm SUS Case</td><td class="price">1,665</td></tr>
+          <tr><td class="model">E4-38</td><td>75mm SUS Case</td><td class="price">2,560</td></tr>
+          <tr><td class="model">E4-38</td><td>100mm SUS Case</td><td class="price">3,310</td></tr>
+          <tr><td class="model">F5-38</td><td>75mm All SUS</td><td class="price">1,800</td></tr>
+          <tr><td class="model">F5-38</td><td>100mm All SUS</td><td class="price">2,160</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Bimetal Thermometer — All SUS</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ช่วงวัด</th><th>ประเภท</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">BT-12-TTS75</td><td>0–100°C</td><td>Ordinary S, Fitting Screw</td><td class="price">4,550</td></tr>
+          <tr><td class="model">BT-12-TTS75</td><td>0–200°C</td><td>Ordinary S, Fitting Screw</td><td class="price">4,550</td></tr>
+          <tr><td class="model">BT-12-TTS75T6</td><td>0–120°C</td><td>Ordinary S, with Thermowell</td><td class="price">7,400</td></tr>
+          <tr><td class="model">BT-12-TTS75T6</td><td>0–200°C</td><td>Ordinary S, with Thermowell</td><td class="price">7,825</td></tr>
+          <tr><td class="model">BT-12-TTL75T6</td><td>0–100°C</td><td>Ordinary T (Every-angle), with Thermowell</td><td class="price">5,585</td></tr>
+          <tr><td class="model">BT-12-TTL75T6</td><td>0–120°C</td><td>Ordinary T, with Thermowell</td><td class="price">5,585</td></tr>
+          <tr><td class="model">BT-12-TTL75T6</td><td>0–200°C</td><td>Ordinary T, with Thermowell</td><td class="price">6,395</td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>Bimetal Thermometer — Plastic Case / Glass</h3>
+        <table>
+          <tr><th>รุ่น</th><th>ช่วงวัด</th><th>ประเภท</th><th class="price" style="text-align:right">ราคา (บาท/ชิ้น)</th></tr>
+          <tr><td class="model">OB-12</td><td>0–100°C</td><td>Ordinary Plastic Case</td><td class="price">3,400</td></tr>
+          <tr><td class="model">OB-12</td><td>0–120°C</td><td>Ordinary Plastic Case</td><td class="price">3,400</td></tr>
+          <tr><td class="model">OB-12</td><td>0–200°C</td><td>Ordinary Plastic Case</td><td class="price">5,600</td></tr>
+          <tr><td class="model">TM-12-SR</td><td>0–50°C / 0–120°C</td><td>Glass S-Type 50mm</td><td class="price">1,900</td></tr>
+          <tr><td class="model">TM-12-SR</td><td>0–200°C</td><td>Glass S-Type 50mm</td><td class="price">2,150</td></tr>
+          <tr><td class="model">TM-12-LR</td><td>0–50°C / 0–100°C / 0–120°C</td><td>Glass L-Type 60mm</td><td class="price">5,045</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="noResult" class="no-result hidden">
+    ไม่พบรายการที่ค้นหา — ลองคำค้นอื่น
+  </div>
+
+</div><!-- /container -->
+
+<script>
+function toggleSection(id) {
+  const sec = document.getElementById(id);
+  const body = sec.querySelector('.section-body');
+  const tog = sec.querySelector('.toggle');
+  if (body.style.display === 'none') {
+    body.style.display = '';
+    tog.textContent = '▾';
+  } else {
+    body.style.display = 'none';
+    tog.textContent = '▸';
+  }
+}
+
+function normalizeText(t) {
+  return t.toLowerCase()
+    .replace(/[""]/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function filterAll() {
+  const q = normalizeText(document.getElementById('searchInput').value);
+  const cat = document.getElementById('catFilter').value;
+
+  const sections = document.querySelectorAll('.section');
+  let totalVisible = 0;
+
+  sections.forEach(sec => {
+    const secCat = sec.getAttribute('data-cat');
+    if (cat && secCat !== cat) {
+      sec.classList.add('hidden');
+      return;
+    }
+
+    const rows = sec.querySelectorAll('tbody tr, table tr:not(:first-child)');
+    let secHasMatch = false;
+
+    if (!q) {
+      rows.forEach(r => { r.classList.remove('hidden'); r.classList.remove('highlight'); });
+      sec.classList.remove('hidden');
+      const body = sec.querySelector('.section-body');
+      body.style.display = '';
+      sec.querySelector('.toggle').textContent = '▾';
+      totalVisible++;
+      return;
+    }
+
+    rows.forEach(row => {
+      const text = normalizeText(row.textContent);
+      if (text.includes(q)) {
+        row.classList.remove('hidden');
+        row.classList.add('highlight');
+        secHasMatch = true;
+      } else {
+        row.classList.add('hidden');
+        row.classList.remove('highlight');
+      }
+    });
+
+    // Also check section header
+    const hdrText = normalizeText(sec.querySelector('.section-header').textContent);
+    if (hdrText.includes(q)) {
+      rows.forEach(r => { r.classList.remove('hidden'); r.classList.remove('highlight'); });
+      secHasMatch = true;
+    }
+
+    if (secHasMatch) {
+      sec.classList.remove('hidden');
+      sec.querySelector('.section-body').style.display = '';
+      sec.querySelector('.toggle').textContent = '▾';
+      totalVisible++;
+    } else {
+      sec.classList.add('hidden');
+    }
+  });
+
+  document.getElementById('noResult').classList.toggle('hidden', totalVisible > 0);
+  document.getElementById('resultCount').textContent = q || cat
+    ? `แสดง ${totalVisible} หมวดสินค้า`
+    : '';
+}
+</script>
+</body>
+</html>
