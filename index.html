@@ -10,35 +10,53 @@
 
   header {
     background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
-    color: white; padding: 20px 30px;
-    display: flex; align-items: center; gap: 16px;
+    color: white; padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   }
-  header h1 { font-size: 22px; font-weight: 700; }
-  header span { font-size: 13px; opacity: 0.8; }
+  .header-icon { font-size: 28px; flex-shrink: 0; }
+  header h1 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  header .sub { font-size: 12px; opacity: 0.75; margin-top: 2px; }
 
   .search-bar {
-    background: white; padding: 16px 30px;
+    background: white; padding: 10px 14px;
     border-bottom: 1px solid #e2e8f0;
     position: sticky; top: 0; z-index: 100;
     box-shadow: 0 2px 4px rgba(0,0,0,0.06);
-    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
   }
   .search-bar input {
-    flex: 1; min-width: 220px;
-    padding: 10px 16px; border: 2px solid #bee3f8; border-radius: 8px;
+    flex: 1; min-width: 160px;
+    padding: 9px 14px; border: 2px solid #bee3f8; border-radius: 8px;
     font-size: 15px; outline: none; transition: border-color 0.2s;
   }
   .search-bar input:focus { border-color: #2b6cb0; }
   .search-bar select {
-    padding: 10px 14px; border: 2px solid #bee3f8; border-radius: 8px;
-    font-size: 14px; outline: none; background: white; cursor: pointer;
+    padding: 9px 10px; border: 2px solid #bee3f8; border-radius: 8px;
+    font-size: 13px; outline: none; background: white; cursor: pointer;
+    max-width: 100%;
   }
   .result-count {
-    font-size: 13px; color: #718096; white-space: nowrap;
+    font-size: 12px; color: #718096; white-space: nowrap;
   }
 
-  .container { padding: 20px 30px; max-width: 1400px; margin: 0 auto; }
+  .container { padding: 14px 14px; max-width: 1400px; margin: 0 auto; }
+
+  @media (max-width: 600px) {
+    header { padding: 12px 14px; gap: 10px; }
+    .header-icon { font-size: 24px; }
+    header h1 { font-size: 17px; }
+    header .sub { font-size: 11px; }
+    .search-bar { padding: 8px 10px; gap: 6px; }
+    .search-bar input { font-size: 14px; padding: 8px 12px; min-width: 120px; }
+    .search-bar select { font-size: 12px; padding: 8px 8px; }
+    .container { padding: 10px 10px; }
+    .subsection { padding: 12px 10px; overflow-x: auto; }
+    table { font-size: 12px; min-width: 480px; }
+    th, td { padding: 6px 8px; }
+    .section-header h2 { font-size: 13px; }
+    .section-header { padding: 12px 12px; }
+  }
 
   .section {
     background: white; border-radius: 12px; margin-bottom: 20px;
@@ -94,9 +112,10 @@
 <body>
 
 <header>
+  <div class="header-icon">🔧</div>
   <div>
-    <h1>🔧 ราคาต้นทุน TOZEN</h1>
-    <span>Supplier Price List 2025 | C.K. Air Conditioning</span>
+    <h1>ราคาต้นทุน Supplier CK</h1>
+    <div class="sub">Supplier Price List 2025–2026 &nbsp;|&nbsp; C.K. Air Conditioning</div>
   </div>
 </header>
 
